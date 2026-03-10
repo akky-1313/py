@@ -1,0 +1,37 @@
+{
+  "category": "Excel - ダイアログ",
+  "templates": [
+    {
+      "id": "excel_msgbox",
+      "name": "MsgBox（メッセージ表示）",
+      "description": "メッセージボックスを表示する",
+      "params": [
+        {"name": "message", "label": "メッセージ",  "type": "text", "default": "処理が完了しました。"},
+        {"name": "title",   "label": "タイトル",    "type": "text", "default": "情報"},
+        {"name": "buttons", "label": "ボタン種別",  "type": "text", "default": "vbInformation"}
+      ],
+      "code": "MsgBox \"{message}\", {buttons}, \"{title}\""
+    },
+    {
+      "id": "excel_inputbox",
+      "name": "InputBox（入力受け付け）",
+      "description": "入力ダイアログを表示して値を受け取る",
+      "params": [
+        {"name": "var_name", "label": "変数名",      "type": "text", "default": "userInput"},
+        {"name": "prompt",   "label": "プロンプト文", "type": "text", "default": "値を入力してください"},
+        {"name": "title",    "label": "タイトル",    "type": "text", "default": "入力"}
+      ],
+      "code": "Dim {var_name} As String\n{var_name} = InputBox(\"{prompt}\", \"{title}\")\nIf {var_name} = \"\" Then\n    MsgBox \"キャンセルされました。\", vbInformation\n    Exit Sub\nEnd If"
+    },
+    {
+      "id": "excel_file_dialog",
+      "name": "ファイル選択ダイアログ",
+      "description": "ファイル選択ダイアログを表示してパスを取得する",
+      "params": [
+        {"name": "var_name", "label": "パス変数名",  "type": "text", "default": "selectedFile"},
+        {"name": "filter",   "label": "フィルター",  "type": "text", "default": "Excelファイル (*.xlsx), *.xlsx"}
+      ],
+      "code": "Dim {var_name} As String\nWith Application.FileDialog(msoFileDialogFilePicker)\n    .Title = \"ファイルを選択\"\n    .Filters.Clear\n    .Filters.Add \"{filter}\"\n    If .Show = True Then\n        {var_name} = .SelectedItems(1)\n    Else\n        MsgBox \"キャンセルされました。\", vbInformation\n        Exit Sub\n    End If\nEnd With"
+    }
+  ]
+}

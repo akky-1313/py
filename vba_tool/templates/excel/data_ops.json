@@ -1,0 +1,52 @@
+{
+  "category": "Excel - データ操作",
+  "templates": [
+    {
+      "id": "excel_get_last_row",
+      "name": "最終行を取得",
+      "description": "指定した列の最終データ行番号を取得する",
+      "params": [
+        {"name": "var_name",   "label": "変数名",   "type": "text", "default": "lastRow"},
+        {"name": "sheet_name", "label": "シート名", "type": "text", "default": "Sheet1"},
+        {"name": "col_letter", "label": "列記号",   "type": "text", "default": "A"}
+      ],
+      "code": "Dim {var_name} As Long\n{var_name} = Sheets(\"{sheet_name}\").Cells(Rows.Count, \"{col_letter}\").End(xlUp).Row"
+    },
+    {
+      "id": "excel_sort_range",
+      "name": "範囲をソート",
+      "description": "指定した範囲をキー列で昇順/降順にソートする",
+      "params": [
+        {"name": "sheet_name", "label": "シート名",   "type": "text", "default": "Sheet1"},
+        {"name": "cell_range", "label": "ソート範囲", "type": "text", "default": "A1:D100"},
+        {"name": "key_col",    "label": "キー列",     "type": "text", "default": "A1"},
+        {"name": "order",      "label": "順序 (xlAscending/xlDescending)", "type": "text", "default": "xlAscending"}
+      ],
+      "code": "With Sheets(\"{sheet_name}\").Range(\"{cell_range}\")\n    .Sort Key1:=Sheets(\"{sheet_name}\").Range(\"{key_col}\"), _\n          Order1:={order}, _\n          Header:=xlYes\nEnd With"
+    },
+    {
+      "id": "excel_autofilter",
+      "name": "オートフィルター",
+      "description": "指定した列に条件でオートフィルターをかける",
+      "params": [
+        {"name": "sheet_name", "label": "シート名",     "type": "text", "default": "Sheet1"},
+        {"name": "header_row", "label": "ヘッダー行範囲", "type": "text", "default": "A1"},
+        {"name": "field",      "label": "フィルター列番号", "type": "text", "default": "1"},
+        {"name": "criteria",   "label": "フィルター条件",   "type": "text", "default": "東京"}
+      ],
+      "code": "Sheets(\"{sheet_name}\").Range(\"{header_row}\").AutoFilter Field:={field}, Criteria1:=\"{criteria}\""
+    },
+    {
+      "id": "excel_copy_paste",
+      "name": "範囲をコピー＆貼り付け",
+      "description": "セル範囲を別のセルにコピーする",
+      "params": [
+        {"name": "src_sheet",  "label": "コピー元シート", "type": "text", "default": "Sheet1"},
+        {"name": "src_range",  "label": "コピー元範囲",   "type": "text", "default": "A1:D10"},
+        {"name": "dest_sheet", "label": "貼り付け先シート", "type": "text", "default": "Sheet2"},
+        {"name": "dest_cell",  "label": "貼り付け先セル",   "type": "text", "default": "A1"}
+      ],
+      "code": "Sheets(\"{src_sheet}\").Range(\"{src_range}\").Copy _\n    Destination:=Sheets(\"{dest_sheet}\").Range(\"{dest_cell}\")"
+    }
+  ]
+}

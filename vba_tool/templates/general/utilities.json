@@ -1,0 +1,58 @@
+{
+  "category": "汎用ユーティリティ",
+  "templates": [
+    {
+      "id": "gen_sub_skeleton",
+      "name": "Sub の骨格",
+      "description": "新しいSubプロシージャの基本構造を作成する",
+      "params": [
+        {"name": "sub_name", "label": "Sub名", "type": "text", "default": "MyMacro"}
+      ],
+      "code": "Sub {sub_name}()\n    ' ここに処理を記述\n    \nEnd Sub"
+    },
+    {
+      "id": "gen_function_skeleton",
+      "name": "Function の骨格",
+      "description": "新しいFunctionプロシージャの基本構造を作成する",
+      "params": [
+        {"name": "func_name",   "label": "Function名",  "type": "text", "default": "MyFunction"},
+        {"name": "return_type", "label": "戻り値の型",  "type": "text", "default": "String"},
+        {"name": "param_name",  "label": "引数名",      "type": "text", "default": "inputVal"},
+        {"name": "param_type",  "label": "引数の型",    "type": "text", "default": "Variant"}
+      ],
+      "code": "Function {func_name}({param_name} As {param_type}) As {return_type}\n    ' ここに処理を記述\n    {func_name} = {param_name}\nEnd Function"
+    },
+    {
+      "id": "gen_error_handling",
+      "name": "エラーハンドリング",
+      "description": "On Errorを使ったエラーハンドリングの構造を作成する",
+      "params": [
+        {"name": "sub_name",    "label": "Sub名",           "type": "text", "default": "MyMacro"},
+        {"name": "error_msg",   "label": "エラーメッセージ", "type": "text", "default": "エラーが発生しました"}
+      ],
+      "code": "Sub {sub_name}()\n    On Error GoTo ErrorHandler\n    \n    ' ここに処理を記述\n    \n    Exit Sub\nErrorHandler:\n    MsgBox \"{error_msg}\" & vbCrLf & \"エラー番号: \" & Err.Number & vbCrLf & Err.Description, vbCritical\nEnd Sub"
+    },
+    {
+      "id": "gen_date_time",
+      "name": "日付・時刻取得",
+      "description": "現在の日付・時刻を変数に取得する",
+      "params": [
+        {"name": "date_var", "label": "日付変数名", "type": "text", "default": "today"},
+        {"name": "time_var", "label": "時刻変数名", "type": "text", "default": "nowTime"}
+      ],
+      "code": "Dim {date_var} As Date\nDim {time_var} As Date\n{date_var} = Date\n{time_var} = Time\nDebug.Print \"今日: \" & Format({date_var}, \"YYYY/MM/DD\")\nDebug.Print \"現在時刻: \" & Format({time_var}, \"HH:MM:SS\")"
+    },
+    {
+      "id": "gen_variable_declare",
+      "name": "変数宣言まとめ",
+      "description": "よく使う変数をまとめて宣言する",
+      "params": [
+        {"name": "int_var",    "label": "整数型変数名",   "type": "text", "default": "i"},
+        {"name": "str_var",    "label": "文字列型変数名", "type": "text", "default": "str"},
+        {"name": "bool_var",   "label": "論理型変数名",   "type": "text", "default": "flag"},
+        {"name": "range_var",  "label": "Range型変数名",  "type": "text", "default": "rng"}
+      ],
+      "code": "Dim {int_var} As Long\nDim {str_var} As String\nDim {bool_var} As Boolean\nDim {range_var} As Range"
+    }
+  ]
+}

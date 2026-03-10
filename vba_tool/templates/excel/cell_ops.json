@@ -1,0 +1,50 @@
+{
+  "category": "Excel - セル操作",
+  "templates": [
+    {
+      "id": "excel_read_cell",
+      "name": "セルの値を読む",
+      "description": "指定したセルから値を変数に読み込む",
+      "params": [
+        {"name": "var_name",   "label": "変数名",   "type": "text", "default": "cellValue"},
+        {"name": "sheet_name", "label": "シート名", "type": "text", "default": "Sheet1"},
+        {"name": "cell_addr",  "label": "セル番地", "type": "text", "default": "A1"}
+      ],
+      "code": "Dim {var_name} As Variant\n{var_name} = Sheets(\"{sheet_name}\").Range(\"{cell_addr}\").Value"
+    },
+    {
+      "id": "excel_write_cell",
+      "name": "セルに値を書く",
+      "description": "指定したセルに値を書き込む",
+      "params": [
+        {"name": "sheet_name", "label": "シート名", "type": "text", "default": "Sheet1"},
+        {"name": "cell_addr",  "label": "セル番地", "type": "text", "default": "A1"},
+        {"name": "value",      "label": "書き込む値", "type": "text", "default": "Hello"}
+      ],
+      "code": "Sheets(\"{sheet_name}\").Range(\"{cell_addr}\").Value = \"{value}\""
+    },
+    {
+      "id": "excel_format_cell",
+      "name": "セルの書式設定",
+      "description": "セルのフォント・色・太字などを設定する",
+      "params": [
+        {"name": "sheet_name", "label": "シート名",   "type": "text",     "default": "Sheet1"},
+        {"name": "cell_range", "label": "セル範囲",   "type": "text",     "default": "A1:B10"},
+        {"name": "bold",       "label": "太字 (True/False)", "type": "text", "default": "True"},
+        {"name": "font_size",  "label": "フォントサイズ", "type": "text", "default": "12"},
+        {"name": "font_color", "label": "フォント色 (RGB)", "type": "text", "default": "RGB(0, 0, 0)"}
+      ],
+      "code": "With Sheets(\"{sheet_name}\").Range(\"{cell_range}\").Font\n    .Bold = {bold}\n    .Size = {font_size}\n    .Color = {font_color}\nEnd With"
+    },
+    {
+      "id": "excel_clear_range",
+      "name": "セル範囲をクリア",
+      "description": "指定したセル範囲の値と書式をクリアする",
+      "params": [
+        {"name": "sheet_name", "label": "シート名", "type": "text", "default": "Sheet1"},
+        {"name": "cell_range", "label": "セル範囲", "type": "text", "default": "A1:Z100"}
+      ],
+      "code": "Sheets(\"{sheet_name}\").Range(\"{cell_range}\").ClearContents"
+    }
+  ]
+}

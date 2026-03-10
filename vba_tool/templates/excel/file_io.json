@@ -1,0 +1,34 @@
+{
+  "category": "Excel - ファイルI/O",
+  "templates": [
+    {
+      "id": "excel_write_text_file",
+      "name": "テキストファイルに書き込む",
+      "description": "指定したパスのテキストファイルに文字列を書き込む",
+      "params": [
+        {"name": "file_path", "label": "ファイルパス", "type": "text", "default": "C:\\output.txt"},
+        {"name": "content",   "label": "書き込む内容", "type": "text", "default": "Hello, World!"}
+      ],
+      "code": "Dim fileNo As Integer\nfileNo = FreeFile\nOpen \"{file_path}\" For Output As #fileNo\nPrint #fileNo, \"{content}\"\nClose #fileNo"
+    },
+    {
+      "id": "excel_read_text_file",
+      "name": "テキストファイルを読む",
+      "description": "テキストファイルを1行ずつ読み込む",
+      "params": [
+        {"name": "file_path", "label": "ファイルパス", "type": "text", "default": "C:\\input.txt"}
+      ],
+      "code": "Dim fileNo As Integer\nDim line As String\nfileNo = FreeFile\nOpen \"{file_path}\" For Input As #fileNo\nDo While Not EOF(fileNo)\n    Line Input #fileNo, line\n    Debug.Print line\nLoop\nClose #fileNo"
+    },
+    {
+      "id": "excel_open_workbook",
+      "name": "別のブックを開く",
+      "description": "指定したパスのExcelブックを開く",
+      "params": [
+        {"name": "wb_var",    "label": "ブック変数名", "type": "text", "default": "wb"},
+        {"name": "file_path", "label": "ファイルパス", "type": "text", "default": "C:\\data.xlsx"}
+      ],
+      "code": "Dim {wb_var} As Workbook\nSet {wb_var} = Workbooks.Open(\"{file_path}\")\n' 処理後に閉じる場合:\n' {wb_var}.Close SaveChanges:=False"
+    }
+  ]
+}

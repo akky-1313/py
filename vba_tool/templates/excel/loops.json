@@ -1,0 +1,38 @@
+{
+  "category": "Excel - ループ",
+  "templates": [
+    {
+      "id": "excel_for_i_loop",
+      "name": "For i ループ（行を繰り返す）",
+      "description": "開始行から終了行まで繰り返すForループ",
+      "params": [
+        {"name": "start_row",  "label": "開始行番号", "type": "text", "default": "1"},
+        {"name": "end_row",    "label": "終了行番号", "type": "text", "default": "100"},
+        {"name": "sheet_name", "label": "シート名",   "type": "text", "default": "Sheet1"},
+        {"name": "col_letter", "label": "列記号",     "type": "text", "default": "A"}
+      ],
+      "code": "Dim i As Long\nFor i = {start_row} To {end_row}\n    ' セル Sheets(\"{sheet_name}\").Cells(i, \"{col_letter}\") を処理\n    Debug.Print Sheets(\"{sheet_name}\").Cells(i, \"{col_letter}\").Value\nNext i"
+    },
+    {
+      "id": "excel_for_each_loop",
+      "name": "For Each ループ（セル範囲）",
+      "description": "セル範囲の各セルを順番に処理するループ",
+      "params": [
+        {"name": "sheet_name", "label": "シート名", "type": "text", "default": "Sheet1"},
+        {"name": "cell_range", "label": "セル範囲", "type": "text", "default": "A1:A100"}
+      ],
+      "code": "Dim cell As Range\nFor Each cell In Sheets(\"{sheet_name}\").Range(\"{cell_range}\")\n    ' 各セルの処理\n    Debug.Print cell.Value\nNext cell"
+    },
+    {
+      "id": "excel_do_while_loop",
+      "name": "Do While ループ",
+      "description": "条件が真の間繰り返すループ（最終行まで処理する場合など）",
+      "params": [
+        {"name": "sheet_name", "label": "シート名", "type": "text", "default": "Sheet1"},
+        {"name": "col_letter", "label": "列記号",   "type": "text", "default": "A"},
+        {"name": "start_row",  "label": "開始行",   "type": "text", "default": "1"}
+      ],
+      "code": "Dim row As Long\nrow = {start_row}\nDo While Sheets(\"{sheet_name}\").Cells(row, \"{col_letter}\").Value <> \"\"\n    ' 各行の処理\n    Debug.Print Sheets(\"{sheet_name}\").Cells(row, \"{col_letter}\").Value\n    row = row + 1\nLoop"
+    }
+  ]
+}
